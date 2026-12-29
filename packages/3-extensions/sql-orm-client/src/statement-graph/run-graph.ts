@@ -142,7 +142,7 @@ async function runNodesInOrder<Row>(
   return { rows, count };
 }
 
-/** What a write is given that takes nothing. It is the same for every call, because to make it from the slots each time cost a quarter of what a lone write saves. The type demands every slot that a write has. */
+/** What a write is given that takes nothing. It is the same for every call. The type demands every slot that a write has. */
 const nothingGiven: {
   readonly [Name in keyof (Insert['slots'] & Update['slots'] & Delete['slots'])]: null;
 } = Object.freeze({ payload: null, filter: null, link: null, state: null, requires: null });

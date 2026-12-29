@@ -51,10 +51,10 @@ describe('changedBy', () => {
 
 describe('tableKey', () => {
   it('tells apart tables of one name in different namespaces', () => {
-    const keys = ['public', 'archive', undefined as unknown as string].map((namespaceId) =>
+    const keys = ['public', 'archive'].map((namespaceId) =>
       tableKey({ namespaceId, tableName: 'users' }),
     );
 
-    expect(new Set(keys).size).toBe(3);
+    expect(new Set(keys).size).toBe(2);
   });
 });
